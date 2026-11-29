@@ -286,7 +286,8 @@ function setLang(l){
     e.textContent = t(k).replace("{n}", e.dataset.n);
   });
   $$("[data-ph]").forEach(e => { e.placeholder = t(e.dataset.ph); });
-  if(document.body.dataset.title){ try{ const o = JSON.parse(document.body.dataset.title); document.title = (o[lang] || o.is) + " | Húsnæði.is"; }catch(err){} }
+  if(document.body.dataset.titleFull){ try{ const o = JSON.parse(document.body.dataset.titleFull); document.title = o[lang] || o.is; }catch(err){} }
+  else if(document.body.dataset.title){ try{ const o = JSON.parse(document.body.dataset.title); document.title = (o[lang] || o.is) + " | Húsnæði.is"; }catch(err){} }
   $$("[data-href]").forEach(a => a.href = url(a.dataset.href));
   $$("[data-lang-switch]").forEach(g => {
     g.innerHTML = LANGS.map(x => `<button type="button" lang="${x}" aria-pressed="${x===lang}" aria-label="${LNAME[x]}" title="${LNAME[x]}"><span class="flag" aria-hidden="true">${FLAGS[x]}</span><span class="lcode">${x.toUpperCase()}</span></button>`).join("");

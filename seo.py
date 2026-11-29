@@ -34,6 +34,12 @@ PAGES = {
  'hamarkslan.html': (None, 'Sjáðu hversu hátt húsnæðislán þú getur fengið miðað við tekjur, önnur lán og eigið fé.'),
  'eiginfjarframlag.html': (None, 'Sjáðu hversu mikið eigið fé þú þarft til fasteignakaupa, að meðtöldu stimpilgjaldi og öðrum kaupkostnaði.'),
 }
+# Titlar án " | Húsnæði.is" (forsíðan)
+FULL_TITLES = {
+ 'index.html': {'is': 'Húsnæðislán á mannamáli: reiknivélar og leiga',
+                'en': 'Mortgages in plain language: calculators and renting',
+                'pl': 'Kredyty hipoteczne prostym językiem: kalkulatory i najem'},
+}
 PRIORITY = {'index.html': '1.0', 'greidslubyrdi.html': '0.9', 'hamarkslan.html': '0.9', 'eiginfjarframlag.html': '0.9',
             'husnaedislan.html': '0.8', 'husnaedismarkadurinn.html': '0.8', 'leigumarkadurinn.html': '0.8', 'verdtrygging.html': '0.8', 'lanareiknar.html': '0.8'}
 
@@ -62,6 +68,11 @@ def process(f):
             except Exception:
                 return m.group(0)
         s = re.sub(r'data-title="([^"]*)"', fix_dt, s, count=1)
+    if f in FULL_TITLES:
+        ft = FULL_TITLES[f]
+        s = re.sub(r'<title>.*?</title>', f'<title>{e(ft["is"])}</title>', s, count=1)
+        s = re.sub(r' data-title-full="[^"]*"', '', s)
+        s = s.replace('<body', '<body data-title-full="' + e(json.dumps(ft, ensure_ascii=False)) + '"', 1)
     title = html.unescape(re.search(r'<title>(.*?)</title>', s).group(1))
     s = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{e(desc)}">', s, count=1)
     url = SITE + '/' + ('' if f == 'index.html' else f[:-5])
