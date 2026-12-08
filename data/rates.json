@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-26",
+  "updated": "2026-12-08",
   "policyRate": {
     "value": 8,
     "effective": "2026-11-18",
@@ -17,8 +17,8 @@
   },
   "mortgage": {
     "nominal": 9.69,
-    "indexed": 4.55,
-    "updated": "2026-11-18",
+    "indexed": 4.75,
+    "updated": "2026-12-08",
     "source": "Vaxtatafla Aurbjargar, miðgildi Landsbankans, Íslandsbanka og Arion banka",
     "sourceUrl": "https://aurbjorg.is/husnaedislan",
     "banks": {
@@ -28,7 +28,7 @@
       },
       "Íslandsbanki": {
         "nominal": 9.5,
-        "indexed": 4.55
+        "indexed": 4.75
       },
       "Arion": {
         "nominal": 9.69,
