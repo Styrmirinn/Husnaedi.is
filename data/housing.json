@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-18",
+  "updated": "2026-12-16",
   "source": "HMS",
   "note": "Vísitölur HMS, endurgrunnaðar: janúar 2016 = 100. Nýir mánuðir eru framreiknaðir með mánaðarbreytingu HMS og bornir saman við tólf mánaða breytinguna sem HMS birtir.",
   "kaup": [
@@ -132,7 +132,8 @@
     ["2026-07",250.8],
     ["2026-08",251],
     ["2026-09",253.7],
-    ["2026-10",254.6]
+    ["2026-10",254.6],
+    ["2026-11",249.08]
   ],
   "leiga": [
     ["2016-01",100],
