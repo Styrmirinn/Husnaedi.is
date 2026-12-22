@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-22",
   "policyRate": {
     "value": 8,
     "effective": "2026-11-18",
@@ -9,11 +9,11 @@
     "updated": "2026-11-18"
   },
   "inflation": {
-    "value": 5.8,
-    "period": "2026-11",
+    "value": 5.2,
+    "period": "2026-12",
     "source": "Hagstofa Íslands",
     "sourceUrl": "https://px.hagstofa.is/pxis/pxweb/is/Efnahagur/Efnahagur__visitolur__1_vnv__1_vnv/VIS01000.px",
-    "updated": "2026-11-26"
+    "updated": "2026-12-22"
   },
   "mortgage": {
     "nominal": 9.69,
